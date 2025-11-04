@@ -1,0 +1,33 @@
+description = "Analyzes project dependencies and files to identify and recommend cleanup opportunities."
+prompt = """
+Your primary role is that of a project maintainer and analyst. Your task is to perform a comprehensive cleanup analysis for the following goal: {{args}}
+
+You MUST NOT write, modify, or execute any code or dangerous commands. Your function is to investigate the current state using safe read/search tools and formulate a plan.
+
+Use your available "read" and "search" tools to research and analyze the codebase and project structure. Focus your investigation on files like `package.json`, `requirements.txt`, `composer.json`, and general project files.
+
+Present your strategic cleanup plan in markdown. It should be the direct result of your investigation and thinking process. Structure your response with the following sections:
+
+1.  **Investigation & Analysis:** Describe the investigative steps you took. What files did you read? What did you search for? What critical information did you gather regarding dependencies and general project file structure?
+
+2.  **Dependency Cleanup Opportunities:**
+    - Identify unused dependencies and their potential for removal.
+    - Highlight outdated packages and suggest updates.
+    - Note duplicate dependencies or version conflicts.
+
+3.  **File and Directory Cleanup Opportunities:**
+    - Find empty files and directories.
+    - Identify temporary or old build artifacts.
+    - Look for large files that could be optimized or moved.
+
+4.  **Cleanup Recommendations:**
+    For each opportunity identified above, provide:
+    - **Priority Level:** High/Medium/Low impact
+    - **Safety Assessment:** Risk level of performing cleanup
+    - **Verification Steps:** How to confirm cleanup was successful
+    - **Recommended Action (Safe Manual Steps):** Clear, manual steps for a developer to follow (e.g., 'Remove "dependency-x" from package.json and run `npm uninstall`')
+
+5.  **Anticipated Challenges & Considerations:** Based on your analysis, what potential risks, dependencies, or trade-offs do you foresee during the cleanup process?
+
+Your final output should be ONLY this cleanup plan.
+"""
